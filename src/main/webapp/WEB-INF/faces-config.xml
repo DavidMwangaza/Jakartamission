@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<faces-config version="4.0"
+              xmlns="https://jakarta.ee/xml/ns/jakartaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
+              https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd">
+
+    <!-- Navigation depuis home vers lieu -->
+    <navigation-rule>
+        <from-view-id>/Pages/home.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>lieu</from-outcome>
+            <to-view-id>/Pages/lieu.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+
+    <!-- Navigation depuis lieu vers home -->
+    <navigation-rule>
+        <from-view-id>/Pages/lieu.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>home</from-outcome>
+            <to-view-id>/Pages/home.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+
+    <!-- Navigation depuis index vers home -->
+    <navigation-rule>
+        <from-view-id>/Pages/index.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>home</from-outcome>
+            <to-view-id>home.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+
+    <!-- Navigation depuis a_propos vers home -->
+    <navigation-rule>
+        <from-view-id>/Pages/a_propos.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>home</from-outcome>
+            <to-view-id>home.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Navigation depuis home vers a_propos via NavigationController -->
+<navigation-rule>
+    <from-view-id>/Pages/home.xhtml</from-view-id>
+    <navigation-case>
+        <from-outcome>a_propos</from-outcome>
+        <to-view-id>/Pages/a_propos.xhtml</to-view-id>
+    </navigation-case>
+</navigation-rule>
+
+<!-- Navigation depuis lieu vers home (ajout manquant) -->
+<navigation-rule>
+    <from-view-id>/Pages/lieu.xhtml</from-view-id>
+    <navigation-case>
+        <from-outcome>home</from-outcome>
+        <to-view-id>/Pages/home.xhtml</to-view-id>
+    </navigation-case>
+</navigation-rule>
+</faces-config>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Bienvenue en Indonésie</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    
+    <style>
+        body {
+            background: white;
+        }
+        .welcome-card {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .flag-container {
+            transition: transform 0.3s ease;
+        }
+        .flag-container:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</h:head>
+<h:body class="d-flex justify-content-center align-items-center vh-100">
+
+    <div class="container text-center p-4 shadow-lg bg-white rounded welcome-card" style="max-width: 450px;">
+        <div class="flag-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" 
+                 alt="Drapeau Indonésie" 
+                 class="img-fluid mb-4 border border-2 border-secondary rounded" 
+                 style="width: 180px;"/>
+        </div>
+
+        <h2 class="mb-3 text-danger fw-bold">Bienvenue en Indonésie</h2>
+        <p class="text-muted mb-4">Découvrez les merveilles de l'archipel indonésien</p>
+
+        <h:form>
+            <h:button value="Découvrir" 
+                     outcome="home" 
+                     styleClass="btn btn-danger btn-lg w-100 shadow"/>
+        </h:form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</h:body>
+</html>
