@@ -15,7 +15,6 @@ import java.util.List;
 import org.mindrot.jbcrypt.BCrypt;
 
 /**
- * Managed Bean JSF pour gérer les formulaires utilisateur
  * @author david
  */
 @Named(value = "utilisateurBean")
@@ -45,6 +44,10 @@ public class UtilisateurBean implements Serializable {
     private String confirmPassword;
 
     private String description;
+    
+    // Propriétés pour la modification du mot de passe
+    private String ancienMotDePasse;
+    private String confirmationMotDePasse;
 
     public String getUsername() {
         return username;
@@ -86,6 +89,22 @@ public class UtilisateurBean implements Serializable {
         this.description = description;
     }
 
+    public String getAncienMotDePasse() {
+        return ancienMotDePasse;
+    }
+
+    public void setAncienMotDePasse(String ancienMotDePasse) {
+        this.ancienMotDePasse = ancienMotDePasse;
+    }
+
+    public String getConfirmationMotDePasse() {
+        return confirmationMotDePasse;
+    }
+
+    public void setConfirmationMotDePasse(String confirmationMotDePasse) {
+        this.confirmationMotDePasse = confirmationMotDePasse;
+    }
+
     public String ajouterUtilisateur() {
         FacesContext context = FacesContext.getCurrentInstance();
 
@@ -112,11 +131,13 @@ public class UtilisateurBean implements Serializable {
         try {
             utilisateurEJB.creerUtilisateur(u);
             
-            // Stocker le nom d'utilisateur en session pour l'afficher sur la page de confirmation
-            context.getExternalContext().getSessionMap().put("newUsername", username);
+            // Message de succès
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, 
+                "Compte créé avec succès", 
+                "Bienvenue " + username + " ! Vous pouvez maintenant vous connecter."));
             
-            // Rediriger vers la page de confirmation
-            return "confirmation_compte?faces-redirect=true";
+            // Rediriger vers la page de connexion
+            return "index?faces-redirect=true";
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -160,6 +181,115 @@ public class UtilisateurBean implements Serializable {
         } else {
             // ÉCHEC
             context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Échec de connexion", "Nom d'utilisateur ou mot de passe incorrect"));
+            return null;
+        }
+    }
+    
+    /**
+     * Mettre à jour le profil de l'utilisateur connecté
+     */
+    public String mettreAJourProfil() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        
+        try {
+            // Récupérer l'utilisateur connecté depuis WelcomeBean
+            Utilisateur utilisateurConnecte = (Utilisateur) context.getExternalContext()
+                    .getSessionMap().get("utilisateurConnecte");
+            
+            if (utilisateurConnecte == null) {
+                context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                    "Erreur", "Aucun utilisateur connecté"));
+                return null;
+            }
+            
+            // Mettre à jour seulement la description (username et email sont read-only)
+            utilisateurEJB.mettreAJourProfil(utilisateurConnecte);
+            
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, 
+                "Succès", "Votre profil a été mis à jour avec succès"));
+            
+            return null; // Rester sur la même page
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "Erreur technique", "Impossible de mettre à jour le profil"));
+            return null;
+        }
+    }
+    
+    /**
+     * Changer le mot de passe de l'utilisateur connecté
+     */
+    public String changerMotDePasse() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        
+        // Validation des champs
+        if (ancienMotDePasse == null || ancienMotDePasse.trim().isEmpty()) {
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "Erreur", "L'ancien mot de passe est obligatoire"));
+            return null;
+        }
+        
+        if (password == null || password.trim().isEmpty()) {
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "Erreur", "Le nouveau mot de passe est obligatoire"));
+            return null;
+        }
+        
+        if (password.length() < 8) {
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "Erreur", "Le nouveau mot de passe doit contenir au moins 8 caractères"));
+            return null;
+        }
+        
+        if (!password.equals(confirmationMotDePasse)) {
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "Erreur", "Les mots de passe ne correspondent pas"));
+            return null;
+        }
+        
+        try {
+            // Récupérer l'utilisateur connecté
+            Utilisateur utilisateurConnecte = (Utilisateur) context.getExternalContext()
+                    .getSessionMap().get("utilisateurConnecte");
+            
+            if (utilisateurConnecte == null) {
+                context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                    "Erreur", "Aucun utilisateur connecté"));
+                return null;
+            }
+            
+            // Vérifier que l'ancien mot de passe est correct
+            if (!BCrypt.checkpw(ancienMotDePasse, utilisateurConnecte.getPassword())) {
+                context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                    "Erreur", "L'ancien mot de passe est incorrect"));
+                return null;
+            }
+            
+            // Hasher le nouveau mot de passe
+            String nouveauHashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
+            
+            // Mettre à jour le mot de passe
+            utilisateurEJB.changerMotDePasse(utilisateurConnecte.getId(), nouveauHashedPassword);
+            
+            // Mettre à jour l'objet en session
+            utilisateurConnecte.setPassword(nouveauHashedPassword);
+            
+            // Réinitialiser les champs
+            ancienMotDePasse = "";
+            password = "";
+            confirmationMotDePasse = "";
+            
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, 
+                "Succès", "Votre mot de passe a été modifié avec succès"));
+            
+            return null; // Rester sur la même page
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "Erreur technique", "Impossible de changer le mot de passe"));
             return null;
         }
     }

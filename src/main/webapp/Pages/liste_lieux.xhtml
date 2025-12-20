@@ -98,7 +98,7 @@
                 </h:form>
                 <h:form>
                     <h:button value="➕ Ajouter un lieu" 
-                             outcome="/Pages/lieu" 
+                             outcome="lieu" 
                              styleClass="btn btn-danger"/>
                 </h:form>
             </div>
@@ -106,10 +106,10 @@
             <!-- Tableau -->
             <div class="table-container">
                 <h:form id="lieuForm">
-                    <h:dataTable value="#{lieuEntrepriseBean.lieux}" 
+                    <h:dataTable value="#{lieuBean.lieux}" 
                                  var="lieu"
                                  styleClass="table table-hover table-striped"
-                                 rendered="#{not empty lieuEntrepriseBean.lieux}">
+                                 rendered="#{not empty lieuBean.lieux}">
                         
                         <h:column>
                             <f:facet name="header">ID</f:facet>
@@ -139,12 +139,12 @@
                             <f:facet name="header">Actions</f:facet>
                             <div class="btn-group" role="group">
                                 <h:commandButton value="✏️ Modifier" 
-                                               action="#{lieuEntrepriseBean.modifierLieu(lieu)}"
+                                               action="#{lieuBean.modifierLieu(lieu)}"
                                                styleClass="btn btn-sm btn-warning me-2">
                                     <f:ajax execute="@this" render="@none"/>
                                 </h:commandButton>
                                 <h:commandButton value="🗑️ Supprimer" 
-                                               action="#{lieuEntrepriseBean.supprimerLieu(lieu)}"
+                                               action="#{lieuBean.supprimerLieu(lieu)}"
                                                styleClass="btn btn-sm btn-danger"
                                                onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce lieu ?');">
                                     <f:ajax execute="@form" render="@form"/>
@@ -154,13 +154,13 @@
                     </h:dataTable>
 
                     <!-- Message si aucun lieu -->
-                    <h:panelGroup rendered="#{empty lieuEntrepriseBean.lieux}">
+                    <h:panelGroup rendered="#{empty lieuBean.lieux}">
                         <div class="no-data">
                             <i class="fas fa-map-marked"></i>
                             <h3>Aucun lieu enregistré</h3>
                             <p class="lead text-muted">Commencez par ajouter votre premier lieu touristique !</p>
                             <h:button value="Ajouter un lieu" 
-                                     outcome="/Pages/lieu" 
+                                     outcome="lieu" 
                                      styleClass="btn btn-danger btn-lg mt-3"/>
                         </div>
                     </h:panelGroup>
@@ -173,7 +173,7 @@
             <div class="mt-4 text-center">
                 <p class="text-muted">
                     <i class="fas fa-info-circle"></i>
-                    Total : <strong>#{lieuEntrepriseBean.nombreLieux}</strong> lieu(x) enregistré(s)
+                    Total : <strong>#{lieuBean.nombreLieux}</strong> lieu(x) enregistré(s)
                 </p>
             </div>
         </div>

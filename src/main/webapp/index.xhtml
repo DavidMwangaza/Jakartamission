@@ -57,11 +57,11 @@
             .card-body {
                 padding: 30px;
             }
-            .btn-primary {
+            .btn-danger {
                 background-color: #dc3545;
                 border-color: #dc3545;
             }
-            .btn-primary:hover {
+            .btn-danger:hover {
                 background-color: #c82333;
                 border-color: #bd2130;
             }
@@ -109,21 +109,21 @@
                         </div>
 
                         <div class="mb-3">
-                            <h:outputLabel for="username" value="Nom d'utilisateur" styleClass="form-label fw-bold"/>
-                            <h:inputText id="username" 
-                                        value="#{utilisateurBean.username}" 
+                            <h:outputLabel for="email" value="Email" styleClass="form-label fw-bold"/>
+                            <h:inputText id="email" 
+                                        value="#{welcomebean.email}" 
                                         required="true" 
                                         styleClass="form-control"
                                         >
-                                <f:validateLength minimum="3" maximum="50"/>
+                                <f:validateLength minimum="3" maximum="100"/>
                             </h:inputText>
-                            <h:message for="username" styleClass="text-danger small" />
+                            <h:message for="email" styleClass="text-danger small" />
                         </div>
 
                         <div class="mb-4">
                             <h:outputLabel for="password" value="Mot de passe" styleClass="form-label fw-bold"/>
                             <h:inputSecret id="password" 
-                                          value="#{utilisateurBean.password}" 
+                                          value="#{welcomebean.password}" 
                                           required="true" 
                                           styleClass="form-control"
                                           >
@@ -134,8 +134,8 @@
 
                         <div class="d-grid mb-3">
                             <h:commandButton value="Se connecter" 
-                                            action="#{utilisateurBean.connecter}" 
-                                            styleClass="btn btn-primary btn-lg"/>
+                                            action="#{welcomebean.sAuthentifier}" 
+                                            styleClass="btn btn-danger btn-lg"/>
                         </div>
 
                         <div class="divider">

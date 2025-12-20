@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="http://xmlns.jcp.org/jsf/html">
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
     <h:head>
-        <title>Ajouter un Utilisateur</title>
+        <title>Créer un compte</title>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        
+
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
-        
+
         <style>
             body {
                 background: white;
                 min-height: 100vh;
                 padding: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
             .form-container {
                 max-width: 600px;
-                margin: 50px auto;
+                width: 100%;
             }
             .card {
                 border: none;
@@ -39,107 +43,117 @@
                 background: #dc3545;
                 color: white;
                 border-radius: 15px 15px 0 0 !important;
-                padding: 20px;
-                border-bottom: 2px solid #ddd;
+                padding: 30px;
+                text-align: center;
             }
-            .btn-primary {
+            .btn-danger {
                 background-color: #dc3545;
                 border-color: #dc3545;
             }
-            .btn-primary:hover {
+            .btn-danger:hover {
                 background-color: #c82333;
                 border-color: #bd2130;
             }
         </style>
     </h:head>
     <h:body>
-        <div class="container">
-            <div class="form-container">
-                <div class="card">
-                    <div class="card-header text-center">
-                        <h3 class="mb-0" style="color: white;">
-                            <i class="fas fa-user-plus"></i>
-                            Créer un compte
-                        </h3>
-                    </div>
-                    <div class="card-body p-4">
-                        <h:form>
-                            <!-- Messages globaux -->
-                            <div class="mb-3">
-                                <h:messages globalOnly="true" 
-                                           errorClass="alert alert-danger" 
-                                           infoClass="alert alert-success" 
-                                           warnClass="alert alert-warning"/>
-                            </div>
+        <div class="form-container">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">
+                        <i class="fas fa-user-plus"></i> Créer un compte
+                    </h2>
+                    <p class="mb-0 mt-2">Rejoignez notre communauté</p>
+                </div>
+                <div class="card-body p-4">
+                    <h:form>
+                        <!-- Messages globaux -->
+                        <div class="mb-3">
+                            <h:messages globalOnly="true" 
+                                        errorClass="alert alert-danger" 
+                                        infoClass="alert alert-success" 
+                                        warnClass="alert alert-warning"/>
+                        </div>
 
-                            <!-- Nom d'utilisateur -->
-                            <div class="mb-3">
-                                <h:outputLabel for="username" value="Nom d'utilisateur" styleClass="form-label fw-bold"/>
-                                <h:inputText id="username" 
-                                            value="#{utilisateurBean.username}" 
-                                            required="true" 
-                                            styleClass="form-control" 
-                                            />
-                                <h:message for="username" styleClass="text-danger small" />
-                            </div>
+                        <!-- Nom d'utilisateur -->
+                        <div class="mb-3">
+                            <h:outputLabel for="username" value="Nom d'utilisateur" styleClass="form-label fw-bold"/>
+                            <h:inputText id="username" 
+                                         value="#{utilisateurBean.username}" 
+                                         required="true" 
+                                         styleClass="form-control"
+                                         requiredMessage="Le nom d'utilisateur est obligatoire">
+                                <f:validateLength minimum="3" maximum="50"/>
+                            </h:inputText>
+                            <h:message for="username" styleClass="text-danger small" />
+                        </div>
 
-                            <!-- Email -->
-                            <div class="mb-3">
-                                <h:outputLabel for="email" value="Adresse email" styleClass="form-label fw-bold"/>
-                                <h:inputText id="email" 
-                                            value="#{utilisateurBean.email}" 
-                                            required="true" 
-                                            styleClass="form-control" 
-                                            />
-                                <h:message for="email" styleClass="text-danger small" />
-                            </div>
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <h:outputLabel for="email" value="Adresse email" styleClass="form-label fw-bold"/>
+                            <h:inputText id="email" 
+                                         value="#{utilisateurBean.email}" 
+                                         required="true" 
+                                         styleClass="form-control"
+                                         requiredMessage="L'email est obligatoire">
+                                <f:validateLength minimum="5" maximum="100"/>
+                            </h:inputText>
+                            <h:message for="email" styleClass="text-danger small" />
+                        </div>
 
-                            <!-- Mot de passe -->
-                            <div class="mb-3">
-                                <h:outputLabel for="password" value="Mot de passe" styleClass="form-label fw-bold"/>
-                                <h:inputSecret id="password" 
-                                              value="#{utilisateurBean.password}" 
-                                              required="true" 
-                                              styleClass="form-control" 
-                                              />
-                                <h:message for="password" styleClass="text-danger small" />
-                                <small class="form-text text-muted">
-                                    Le mot de passe doit contenir au moins une majuscule, un chiffre et un caractère spécial
-                                </small>
-                            </div>
+                        <!-- Mot de passe -->
+                        <div class="mb-3">
+                            <h:outputLabel for="password" value="Mot de passe" styleClass="form-label fw-bold"/>
+                            <h:inputSecret id="password" 
+                                           value="#{utilisateurBean.password}" 
+                                           required="true" 
+                                           styleClass="form-control"
+                                           requiredMessage="Le mot de passe est obligatoire">
+                                <f:validateLength minimum="8"/>
+                            </h:inputSecret>
+                            <small class="form-text text-muted">Minimum 8 caractères</small>
+                            <h:message for="password" styleClass="text-danger small d-block" />
+                        </div>
 
-                            <!-- Confirmation mot de passe -->
-                            <div class="mb-3">
-                                <h:outputLabel for="confirmPassword" value="Confirmer le mot de passe" styleClass="form-label fw-bold"/>
-                                <h:inputSecret id="confirmPassword" 
-                                              value="#{utilisateurBean.confirmPassword}" 
-                                              required="true" 
-                                              styleClass="form-control" 
-                                              />
-                                <h:message for="confirmPassword" styleClass="text-danger small" />
-                            </div>
+                        <!-- Confirmation mot de passe -->
+                        <div class="mb-3">
+                            <h:outputLabel for="confirmPassword" value="Confirmer le mot de passe" styleClass="form-label fw-bold"/>
+                            <h:inputSecret id="confirmPassword" 
+                                           value="#{utilisateurBean.confirmPassword}" 
+                                           required="true" 
+                                           styleClass="form-control"
+                                           requiredMessage="La confirmation est obligatoire">
+                                <f:validateLength minimum="8"/>
+                            </h:inputSecret>
+                            <h:message for="confirmPassword" styleClass="text-danger small" />
+                        </div>
 
-                            <!-- Description -->
-                            <div class="mb-4">
-                                <h:outputLabel for="description" value="Description (optionnel)" styleClass="form-label fw-bold"/>
-                                <h:inputTextarea id="description" 
-                                                value="#{utilisateurBean.description}" 
-                                                styleClass="form-control" 
-                                                rows="4" 
-                                                />
-                                <h:message for="description" styleClass="text-danger small" />
-                            </div>
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <h:outputLabel for="description" value="Description (optionnel)" styleClass="form-label fw-bold"/>
+                            <h:inputTextarea id="description" 
+                                             value="#{utilisateurBean.description}" 
+                                             styleClass="form-control" 
+                                             rows="3"/>
+                            <h:message for="description" styleClass="text-danger small" />
+                        </div>
 
-                            <!-- Bouton de soumission -->
-                            <div class="d-grid">
-                                <h:commandButton value="Créer mon compte" 
-                                                action="#{utilisateurBean.ajouterUtilisateur}" 
-                                                styleClass="btn btn-primary btn-lg">
-                                    <i class="fas fa-check-circle"></i>
-                                </h:commandButton>
-                            </div>
-                        </h:form>
-                    </div>
+                        <!-- Bouton de soumission -->
+                        <div class="d-grid mb-3">
+                            <h:commandButton value="Créer mon compte" 
+                                             action="#{utilisateurBean.ajouterUtilisateur}" 
+                                            styleClass="btn btn-danger btn-lg">
+                                <i class="fas fa-check-circle"></i>
+                            </h:commandButton>
+                        </div>
+
+                        <!-- Lien vers la connexion -->
+                        <div class="text-center">
+                            <p class="text-muted mb-0">Déjà inscrit ?
+                                <a href="index.xhtml" class="text-danger fw-bold">Se connecter</a>
+                            </p>
+                        </div>
+                    </h:form>
                 </div>
             </div>
         </div>

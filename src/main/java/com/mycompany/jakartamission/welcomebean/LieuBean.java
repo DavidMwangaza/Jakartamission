@@ -46,9 +46,21 @@ public class LieuBean implements Serializable{
 
     public List<Lieu> getLieux() { return lieuEntrepriseBean.listerTousLesLieux(); }
 
-    public void ajouterLieu() {
+    public int getNombreLieux() {
+        return lieuEntrepriseBean.listerTousLesLieux().size();
+    }
+
+    public String ajouterLieu() {
         if (nom != null && !nom.isEmpty() && description != null && !description.isEmpty()) {
             lieuEntrepriseBean.ajouterLieuEntreprise(nom, description, latitude, longitude);
+            // Réinitialiser les champs
+            nom = null;
+            description = null;
+            latitude = 0.0;
+            longitude = 0.0;
+            // Rediriger vers la liste des lieux
+            return "liste_lieux?faces-redirect=true";
         }
+        return null;
     }
 }

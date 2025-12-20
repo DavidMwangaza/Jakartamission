@@ -1,11 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="http://xmlns.jcp.org/jsf/html">
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
     <h:head>
-        <title>À Propos</title>
+        <title>Mon Profil</title>
 
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
 
         <style>
             body {
@@ -35,16 +37,174 @@
                 padding: 20px;
                 border-bottom: 2px solid #ddd;
             }
-
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+                background: #f8f9fa;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+                font-size: 3rem;
+                border: 3px solid #dc3545;
+            }
+            .btn-danger {
+                background-color: #dc3545;
+                border-color: #dc3545;
+            }
+            .btn-danger:hover {
+                background-color: #c82333;
+                border-color: #bd2130;
+            }
         </style>
     </h:head>
     <h:body>
         <div class="container mt-5">
+            <!-- En-tête avec déconnexion -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h:form>
+                            <h:button value="← Retour à l'accueil" 
+                                      outcome="/home" 
+                                      styleClass="btn btn-outline-danger"/>
+                        </h:form>
+                        <h:form>
+                            <h:commandButton value="Déconnexion" 
+                                             action="#{welcomebean.seDeconnecter}" 
+                                             styleClass="btn btn-danger">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </h:commandButton>
+                        </h:form>
+                    </div>
+                </div>
+            </div>
+
             <div class="row justify-content-center">
-                <div class="col-lg-8">
+                <div class="col-lg-10">
+                    <!-- Carte Profil Utilisateur -->
                     <div class="card shadow-lg border-0 about-card mb-4">
                         <div class="card-header text-center py-4">
-                            <h1 class="display-5 mb-0">À Propos de Nous</h1>
+                            <div class="profile-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h2 class="mb-0">Mon Profil</h2>
+                            <p class="mb-0 mt-2">Bienvenue #{welcomebean.utilisateurConnecte.username}</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <h:messages globalOnly="true" 
+                                        errorClass="alert alert-danger" 
+                                        infoClass="alert alert-success" 
+                                        warnClass="alert alert-warning"/>
+
+                            <!-- Formulaire de profil -->
+                            <h:form id="profilForm">
+                                <h4 class="mb-4"><i class="fas fa-user-edit"></i> Informations du profil</h4>
+
+                                <!-- Nom d'utilisateur (read-only) -->
+                                <div class="mb-3">
+                                    <h:outputLabel for="username" value="Nom d'utilisateur" styleClass="form-label fw-bold"/>
+                                    <h:inputText id="username" 
+                                                 value="#{welcomebean.utilisateurConnecte.username}" 
+                                                 styleClass="form-control"
+                                                 readonly="true"
+                                                 disabled="true"/>
+                                    <small class="text-muted">Ce champ ne peut pas être modifié</small>
+                                </div>
+
+                                <!-- Email (read-only) -->
+                                <div class="mb-3">
+                                    <h:outputLabel for="email" value="Email" styleClass="form-label fw-bold"/>
+                                    <h:inputText id="email" 
+                                                 value="#{welcomebean.utilisateurConnecte.email}" 
+                                                 styleClass="form-control"
+                                                 readonly="true"
+                                                 disabled="true"/>
+                                    <small class="text-muted">Ce champ ne peut pas être modifié</small>
+                                </div>
+
+                                <!-- Description (modifiable) -->
+                                <div class="mb-4">
+                                    <h:outputLabel for="description" value="Description / Biographie" styleClass="form-label fw-bold"/>
+                                    <h:inputTextarea id="description" 
+                                                     value="#{welcomebean.utilisateurConnecte.description}" 
+                                                     styleClass="form-control"
+                                                     rows="4"/>
+                                    <h:message for="description" styleClass="text-danger small" />
+                                </div>
+
+                                <div class="d-grid">
+                                    <h:commandButton value="Mettre à jour le profil" 
+                                                     action="#{utilisateurBean.mettreAJourProfil}" 
+                                                     styleClass="btn btn-danger btn-lg">
+                                        <i class="fas fa-save"></i>
+                                    </h:commandButton>
+                                </div>
+                            </h:form>
+                        </div>
+                    </div>
+
+                    <!-- Carte Changer le mot de passe -->
+                    <div class="card shadow-lg border-0 about-card mb-4">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-lock"></i> Changer le mot de passe</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <h:form id="passwordForm">
+                                <!-- Ancien mot de passe -->
+                                <div class="mb-3">
+                                    <h:outputLabel for="oldPassword" value="Ancien mot de passe" styleClass="form-label fw-bold"/>
+                                    <h:inputSecret id="oldPassword" 
+                                                   value="#{utilisateurBean.ancienMotDePasse}" 
+                                                   styleClass="form-control"
+                                                   required="true"
+                                                   requiredMessage="L'ancien mot de passe est obligatoire"/>
+                                    <h:message for="oldPassword" styleClass="text-danger small" />
+                                </div>
+
+                                <!-- Nouveau mot de passe -->
+                                <div class="mb-3">
+                                    <h:outputLabel for="newPassword" value="Nouveau mot de passe" styleClass="form-label fw-bold"/>
+                                    <h:inputSecret id="newPassword" 
+                                                   value="#{utilisateurBean.password}" 
+                                                   styleClass="form-control"
+                                                   required="true"
+                                                   requiredMessage="Le nouveau mot de passe est obligatoire">
+                                        <f:validateLength minimum="8" />
+                                    </h:inputSecret>
+                                    <small class="text-muted">Minimum 8 caractères</small>
+                                    <h:message for="newPassword" styleClass="text-danger small d-block" />
+                                </div>
+
+                                <!-- Confirmation nouveau mot de passe -->
+                                <div class="mb-4">
+                                    <h:outputLabel for="confirmPassword" value="Confirmer le nouveau mot de passe" styleClass="form-label fw-bold"/>
+                                    <h:inputSecret id="confirmPassword" 
+                                                   value="#{utilisateurBean.confirmationMotDePasse}" 
+                                                   styleClass="form-control"
+                                                   required="true"
+                                                   requiredMessage="La confirmation est obligatoire">
+                                        <f:validateLength minimum="8" />
+                                    </h:inputSecret>
+                                    <h:message for="confirmPassword" styleClass="text-danger small" />
+                                </div>
+
+                                <div class="d-grid">
+                                    <h:commandButton value="Changer le mot de passe" 
+                                                     action="#{utilisateurBean.changerMotDePasse}" 
+                                                     styleClass="btn btn-warning btn-lg">
+                                        <i class="fas fa-key"></i>
+                                    </h:commandButton>
+                                </div>
+                            </h:form>
+                        </div>
+                    </div>
+
+                    <!-- Carte À propos -->
+                    <div class="card shadow-lg border-0 about-card mb-4">
+                        <div class="card-header text-center py-4">
+                            <h3 class="mb-0">À Propos de Nous</h3>
                         </div>
                         <div class="card-body p-5">
                             <p class="lead text-center mb-4">

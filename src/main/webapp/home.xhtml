@@ -24,9 +24,22 @@
     </h:head>
     <h:body>
         <div class="container mt-5">
-            <div class="text-center text-white mb-5">
-                <h1 class="display-4 fw-bold">Explorez l'Indonésie️</h1>
-                <p class="lead">Votre guide pour découvrir les plus beaux lieux</p>
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-dark">Explorez l'Indonésie 🌴</h1>
+                <p class="lead text-secondary">Votre guide pour découvrir les plus beaux lieux</p>
+                
+                <!-- Informations utilisateur et déconnexion -->
+                <div class="mt-3">
+                    <h:form styleClass="d-inline">
+                        <span class="badge bg-danger fs-6 me-2">
+                            Connecté en tant que : #{welcomebean.nomUtilisateur}
+                        </span>
+                        <h:commandButton value="Se déconnecter" 
+                                        action="#{welcomebean.seDeconnecter}" 
+                                        styleClass="btn btn-sm btn-outline-danger"
+                                        rendered="#{welcomebean.connecte}"/>
+                    </h:form>
+                </div>
             </div>
 
             <div class="row g-4 justify-content-center">
@@ -39,7 +52,7 @@
                             <p class="card-text text-muted">Partagez vos découvertes en ajoutant de nouveaux lieux touristiques</p>
                             <h:form>
                                 <h:button value="Ajouter" 
-                                         outcome="/Pages/lieu" 
+                                         outcome="pages/lieu" 
                                          styleClass="btn btn-danger btn-lg w-100 shadow"/>
                             </h:form>
                         </div>
@@ -55,7 +68,7 @@
                             <p class="card-text text-muted">Découvrez notre mission et l'équipe derrière ce projet</p>
                             <h:form>
                                 <h:button value="En savoir plus" 
-                                         outcome="/Pages/a_propos" 
+                                         outcome="pages/a_propos" 
                                          styleClass="btn btn-danger btn-lg w-100 shadow"/>
                             </h:form>
                         </div>
