@@ -1,3 +1,5 @@
+package com.mycompany.jakartamission.welcomebean;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
