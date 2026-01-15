@@ -1,5 +1,6 @@
 package com.mycompany.jakartamission.business;
 
+import com.mycompany.jakartamission.entities.Utilisateur;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
@@ -44,5 +45,26 @@ public class SessionManager {
         if (session != null) {
             session.invalidate();
         }
+    }
+
+    /**
+     * Récupère l'utilisateur connecté depuis la session
+     * @return L'utilisateur connecté ou null si non connecté
+     */
+    public Utilisateur getUtilisateurConnecte() {
+        HttpSession session = (HttpSession) FacesContext.getCurrentInstance().getExternalContext().getSession(false);
+        if (session != null) {
+            return (Utilisateur) session.getAttribute("utilisateurConnecte");
+        }
+        return null;
+    }
+    
+    /**
+     * Stocke l'utilisateur connecté dans la session
+     * @param utilisateur L'utilisateur à stocker
+     */
+    public void setUtilisateurConnecte(Utilisateur utilisateur) {
+        HttpSession session = (HttpSession) FacesContext.getCurrentInstance().getExternalContext().getSession(true);
+        session.setAttribute("utilisateurConnecte", utilisateur);
     }
 }

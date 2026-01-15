@@ -103,6 +103,26 @@
                 </h:form>
             </div>
 
+            <!-- Sélection de lieu et météo -->
+            <div class="container mb-4">
+                <h1>Sélectionner un lieu :</h1>
+                <h:form>
+                    <h:selectOneMenu value="#{lieuBean.selectedLieu}" styleClass="form-select">
+                        <f:selectItems value="#{lieuBean.listeLieux}" var="lieu" itemValue="#{lieu.id}" itemLabel="#{lieu.nom}"/>
+                        <f:ajax listener="#{lieuBean.updateWeatherMessage}" render="weather"/>
+                    </h:selectOneMenu>
+                </h:form>
+                <!-- Affichage de la météo -->
+                <div class="mt-3">
+                    <h:outputText id="weather" value="#{lieuBean.weatherMessage}" styleClass="alert alert-info d-block"/>
+                    <br/>
+                    <!-- Bouton "Visiter" -->
+                    <h:form>
+                        <h:commandButton value="Visiter" action="#{visiteBean.afficherFormulaireVisite}" styleClass="btn btn-primary btn-visit"/>
+                    </h:form>
+                </div>
+            </div>
+
             <!-- Tableau -->
             <div class="table-container">
                 <h:form id="lieuForm">

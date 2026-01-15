@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Mes Visites</title>
+        
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+        
+        <style>
+            body {
+                background: white;
+                min-height: 100vh;
+                padding: 20px;
+            }
+            .page-header {
+                background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+                color: white;
+                padding: 30px;
+                border-radius: 15px;
+                margin-bottom: 30px;
+                box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            }
+            .table-container {
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                padding: 30px;
+            }
+            .table thead {
+                background: #28a745;
+                color: white;
+            }
+            .table thead th {
+                border: none;
+                padding: 15px;
+                font-weight: 600;
+            }
+            .table tbody tr:hover {
+                background-color: #f8f9fa;
+            }
+            .table tbody td {
+                padding: 15px;
+                vertical-align: middle;
+            }
+            .badge-note {
+                background: #ffc107;
+                color: #000;
+                padding: 5px 15px;
+                border-radius: 20px;
+                font-size: 1rem;
+                font-weight: bold;
+            }
+            .no-data {
+                text-align: center;
+                padding: 50px;
+                color: #6c757d;
+            }
+            .no-data i {
+                font-size: 4rem;
+                margin-bottom: 20px;
+                color: #28a745;
+            }
+            .comment-text {
+                max-width: 300px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="container">
+            <!-- En-tête -->
+            <div class="page-header text-center">
+                <h1 class="display-4 mb-2">
+                    <i class="fas fa-route"></i> Mes Visites
+                </h1>
+                <p class="lead mb-0">Historique de vos visites de lieux</p>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="mb-4 d-flex justify-content-between align-items-center">
+                <h:form>
+                    <h:button value="← Retour aux lieux" 
+                             outcome="liste_lieux" 
+                             styleClass="btn btn-outline-success"/>
+                </h:form>
+                <h:form>
+                    <h:button value="➕ Nouvelle visite" 
+                             outcome="visite" 
+                             styleClass="btn btn-success"/>
+                </h:form>
+            </div>
+
+            <!-- Tableau des visites -->
+            <div class="table-container">
+                <h:form id="visiteForm">
+                    <h:dataTable value="#{visiteBean.mesVisites}" 
+                                 var="visite"
+                                 styleClass="table table-hover table-striped"
+                                 rendered="#{not empty visiteBean.mesVisites}">
+                        
+                        <h:column>
+                            <f:facet name="header">Date</f:facet>
+                            <h:outputText value="#{visite.dateVisite}">
+                                <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                            </h:outputText>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Lieu</f:facet>
+                            <h:outputText value="#{visite.lieu.nom}" styleClass="fw-bold"/>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Description du lieu</f:facet>
+                            <h:outputText value="#{visite.lieu.description}" styleClass="text-muted small"/>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Note</f:facet>
+                            <span class="badge-note">
+                                <h:outputText value="#{visite.note}"/> 
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Commentaire</f:facet>
+                            <h:outputText value="#{visite.commentaire}" 
+                                         styleClass="comment-text"
+                                         title="#{visite.commentaire}"/>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Actions</f:facet>
+                            <h:commandButton value="🗑️ Supprimer" 
+                                           action="#{visiteBean.supprimerVisite(visite.id)}"
+                                           styleClass="btn btn-sm btn-danger"
+                                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette visite ?');">
+                                <f:ajax execute="@form" render="@form"/>
+                            </h:commandButton>
+                        </h:column>
+                    </h:dataTable>
+
+                    <!-- Message si aucune visite -->
+                    <h:panelGroup rendered="#{empty visiteBean.mesVisites}">
+                        <div class="no-data">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Aucune visite enregistrée</h3>
+                            <p class="lead text-muted">Commencez par enregistrer votre première visite !</p>
+                            <h:button value="Ajouter une visite" 
+                                     outcome="visite" 
+                                     styleClass="btn btn-success btn-lg mt-3"/>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:messages styleClass="alert alert-info mt-3" />
+                </h:form>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="mt-4 text-center">
+                <p class="text-muted">
+                    <i class="fas fa-info-circle"></i>
+                    Total : <strong>#{visiteBean.mesVisites.size()}</strong> visite(s) enregistrée(s)
+                </p>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </h:body>
+</html>

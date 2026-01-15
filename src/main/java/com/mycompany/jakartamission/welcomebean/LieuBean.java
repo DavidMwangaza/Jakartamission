@@ -7,8 +7,12 @@ package com.mycompany.jakartamission.welcomebean;
 import com.mycompany.jakartamission.business.LieuEntrepriseBean;
 import com.mycompany.jakartamission.entities.Lieu;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.event.AjaxBehaviorEvent;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.core.MediaType;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +32,8 @@ public class LieuBean implements Serializable{
     private double longitude;
     private double latitude;
     private List<Lieu> lieux = new ArrayList<>();
+    private Long selectedLieu;
+    private String weatherMessage;
 
     @Inject
     private LieuEntrepriseBean lieuEntrepriseBean;
@@ -62,5 +68,44 @@ public class LieuBean implements Serializable{
             return "liste_lieux?faces-redirect=true";
         }
         return null;
+    }
+
+    public void fetchWeatherMessage(Lieu l) {
+        if (selectedLieu != null) {
+            // Appel au service web pour obtenir les données météorologiques
+            String serviceURL = "http://localhost:8080/j-weather/webapi/JarkartaWeather?latitude="
+                    + l.getLatitude() + "&longitude=" + l.getLongitude();
+            Client client = ClientBuilder.newClient();
+            String response = client.target(serviceURL)
+                    .request(MediaType.TEXT_PLAIN)
+                    .get(String.class);
+            // Enregistrement du message météo dans la variable weatherMessage
+            this.weatherMessage = response;
+        }
+    }
+    
+    public void updateWeatherMessage(AjaxBehaviorEvent event) {
+        Lieu lieu = lieuEntrepriseBean.getLieuById(selectedLieu);
+        this.fetchWeatherMessage(lieu);
+    }
+
+    public String getWeatherMessage() {
+        return weatherMessage;
+    }
+
+    public void setWeatherMessage(String weatherMessage) {
+        this.weatherMessage = weatherMessage;
+    }
+
+    public Long getSelectedLieu() {
+        return selectedLieu;
+    }
+
+    public void setSelectedLieu(Long selectedLieu) {
+        this.selectedLieu = selectedLieu;
+    }
+
+    public List<Lieu> getListeLieux() {
+        return lieuEntrepriseBean.listerTousLesLieux();
     }
 }

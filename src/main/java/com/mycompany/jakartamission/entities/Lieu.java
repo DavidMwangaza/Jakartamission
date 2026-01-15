@@ -20,7 +20,7 @@ import jakarta.persistence.Table;
 public class Lieu {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     private String nom;
     private String description;
     private double longitude;
@@ -36,7 +36,7 @@ public class Lieu {
         this.longitude = longitude;
         this.latitude = latitude;
     }
-    public int getId() { return id; }
+    public Long getId() { return id; }
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
 
